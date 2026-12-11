@@ -38,6 +38,7 @@ def introduction():
     time.sleep(5)
     print("Zostawiasz sanie i wchodzisz w rezydencję aby uratować święta.")
     time.sleep(2.5)
+#potem dodam walkę.
 def zadaj_cios():
     pass
 def zaczencie():
