@@ -1,6 +1,6 @@
 print("Jesteś jednym z elfów Świętego Mikołaja.")
 print("Był dziś zwykły styczeń 25 taki sam jak i był rok temu.")
-print("Jednak akurat w ten dzień wszystko się zmieni...")
+print("Jednak w ten dzień wszystko się zmieni...")
 print("W fabrykę świętego mikołaja włamały się gobliny nienawidzące świąt i porwali Mikołaja na czarnym helikopterze!")
 print("Reagowałeś szybko wskoczyłeś w sanie z reniferami i poleciałeś po nich.")
 print("Po kilku godzinach widzisz w oddalu kolosalanych rozmiarów rezydencję na gorze której jest ten sam czarny helikopter.")
