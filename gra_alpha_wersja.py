@@ -1,5 +1,4 @@
 import time
-from plecak import Plecak
 from postac import Postac
 def introduction():
     print("Jesteś jednym z elfów Świętego Mikołaja.")
@@ -16,9 +15,6 @@ def introduction():
     time.sleep(5)
     print("Zostawiasz sanie i wchodzisz w rezydencję aby uratować święta.")
     time.sleep(2.5)
-#potem dodam walkę.
-def zadaj_cios():
-    pass
 def zaczencie():
     print("Podchodzisz do wejścia i widzisz dwóch orków ochroniarzy")
     print("Pierwszy Ork:Wstęp zabroniony!")
@@ -29,7 +25,7 @@ def zaczencie():
     x = input("Wprowadz numer:")
     #Potem dodam że jeżeli klikasz 1 to przerzuca ciebie na nowy plik
     if x == "1":
-        zadaj_cios()
+        pass
     else:
         print("Postonawiasz że nie warte jest to tego i uchodzisz. I jako wynik po tym nowym roku już nikt nigdy nie świętuje nowego roku...")
         print("Zły ending")
@@ -41,6 +37,8 @@ print("2.wyjść")
 print("--------------------")
 r = input(":")
 if r == "1":
+    imie=input("Jak masz na imie?:")
+    gracz = Postac(imie,20,20,7,1)
     introduction()
     zaczencie()
 else:
