@@ -48,18 +48,24 @@ def zaczencie():
             y=input(":")
             if y == "1":
                 print("Wchodzisz do czerwonych drzwi i znajdujesz miksturę siły!")
-                plecak.append(mikstura_sily)
+                plecak.append("Mikstura Sily")
                 time.sleep(1.5)
                 print("Kontynuujesz dalej...")
                 time.sleep(1.5)
                 losowa_bitwa()
+                if gracz.hp==0:
+                    pass
+                zakonczenie()
             elif y == "2":
                 print("Wchodzisz do zielonych drzwi i znajdujesz miksturę zdrowia!")
-                plecak.append(mikstura_zdrowia)
+                plecak.append("Mikstura Zdrowia")
                 time.sleep(1.5)
                 print("Kontynuujesz dalej...")
                 time.sleep(1.5)
                 losowa_bitwa()
+                if gracz.hp==0:
+                    pass
+                zakonczenie()
     else:
         print("Postonawiasz że nie warte jest to tego i uchodzisz. I jako wynik po tym nowym roku już nikt nigdy nie świętuje świąt...")
         print("Zły ending")
@@ -69,37 +75,43 @@ def bitwa(gracz,atakujacy):
             print("Co robisz?")
             print("1.Zajrzeć w plecak")
             print("2.Atakować")
+            print("3.Sprawdzić swój stan")
             i = input(":")
             if i == "1":
                 print("Przedmioty w plecaku",plecak)
                 print("Co wybierasz?")
                 g=input(":")
-                if g == "Bandaż":
-                    gracz.hp+=8
-                    plecak.pop(0)
-                elif g == "mikstura_sily":
-                    mikstura_sily.use(gracz)
-                    plecak.remove(mikstura_sily)
-                elif g == mikstura_zdrowia:
-                    mikstura_zdrowia.use(gracz)
-                    plecak.remove(mikstura_zdrowia)
-            if i == "2":
+                for i in plecak:
+                    if i == g:
+                        if g == "Bandaż":
+                            leczyc_sie(gracz)
+                            plecak.remove("Bandaż")
+                        elif g == "Mikstura Sily":
+                            gracz.power += 10
+                            plecak.remove("Mikstura Sily")
+                        elif g == "Mikstura Zdrowia":
+                            gracz.hp_max+=10
+                            gracz.hp=gracz.hp_max
+                            plecak.remove("Mikstura Zdrowia")
+            elif i == "2":
+                if gracz.hp>gracz.hp_max:
+                    gracz.hp=gracz.hp_max
                 kostka = random.randint(1, 20)
                 if kostka > 10:
-                    
                     print("Atakujesz",atakujacy.name,"!")
                     gracz.attack(atakujacy)
                     if atakujacy.hp < 0:
                         atakujacy.hp = 0
                     print(atakujacy)
                 else:
-                    
                     print("Nie trafiłeś!")
                 kostka = random.randint(1, 20)
                 if atakujacy.hp <= 0:
                     print(atakujacy.name,"Jest pobity!")
                     gracz.power+=2
-                    gracz.defense+=3
+                    gracz.defense+=1
+                    if gracz.hp>gracz.hp_max:
+                        gracz.hp=gracz.hp_max
                     print(gracz)
                     break
                 if kostka > 10:
@@ -114,14 +126,22 @@ def bitwa(gracz,atakujacy):
                         break
                 else:
                     print(atakujacy,"Nie trafia!")
+            elif i == "3":
+                print(gracz)
 def losowa_bitwa():
     c= random.choice(Orkowie)
     print("Otwierasz kolejne drzwi za którymi stoi",c.name)
     bitwa(gracz,c)
-Ork = Postac("Ork",30,30,8,1)
-Mocny_Ork = Postac("Mocny Ork",45,45,10,2)
-mikstura_sily= Potion("Mikstura siły",100,"ATK")
-mikstura_zdrowia= Potion("Mikstura zdrowia",100,"HL")
+    Orkowie.remove(c)
+def leczyc_sie(gracz):
+    gracz.hp+=8
+def zakonczenie():
+    pass
+Ork = Postac("Ork",20,30,8,2)
+Mocny_Ork = Postac("Mocny Ork",30,45,10,4)
+Slaby_Ork = Postac("Slaby Ork",14,14,4,1)
+mikstura_sily= "Mikstura Sily"
+mikstura_zdrowia= "Mikstura Zdrowia"
 print("--------------------")
 print("RATOWANIE MIKOŁAJA")
 print("--------------------")
@@ -134,7 +154,7 @@ if r == "1":
     imie=input("Jak masz na imie?:")
     gracz = Postac(imie,20,20,7,1)
     Ork_Ochroniarz= Postac("Stary Ork",14,14,4,1)
-    Orkowie=[Ork,Mocny_Ork,Ork_Ochroniarz]
+    Orkowie=[Ork,Mocny_Ork,Slaby_Ork]
     introduction()
     zaczencie()
 else:
