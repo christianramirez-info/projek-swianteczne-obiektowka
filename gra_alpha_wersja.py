@@ -1,7 +1,6 @@
 import time
 import random
 from postac import Postac
-from potion import Potion
 def introduction():
     print("Jesteś jednym z elfów Świętego Mikołaja.")
     time.sleep(1.5)
@@ -112,6 +111,8 @@ def bitwa(gracz,atakujacy):
                     gracz.defense+=1
                     if gracz.hp>gracz.hp_max:
                         gracz.hp=gracz.hp_max
+                    elif gracz.hp<gracz.hp_max:
+                        gracz.hp=gracz.hp_max
                     print(gracz)
                     break
                 if kostka > 10:
@@ -133,13 +134,21 @@ def losowa_bitwa():
     print("Otwierasz kolejne drzwi za którymi stoi",c.name)
     bitwa(gracz,c)
     Orkowie.remove(c)
+def zakonczenie():
+    print("Wkońcu docierasz do końca")
+    time.sleep(2)
+    print("Widzisz  związanego mikołaja na krześle obok którego stoi grinch.")
+    bitwa(gracz,Grinch)
+    if gracz.hp == 0:
+        pass
+    print("Gratulacje! Udało ci się uratować święta! I do tego zostałeś bohaterem biegunu północnego!")
+
 def leczyc_sie(gracz):
     gracz.hp+=8
-def zakonczenie():
-    pass
 Ork = Postac("Ork",20,30,8,2)
 Mocny_Ork = Postac("Mocny Ork",30,45,10,4)
 Slaby_Ork = Postac("Slaby Ork",14,14,4,1)
+Grinch = Postac("Grinch",5,5,10,6)
 mikstura_sily= "Mikstura Sily"
 mikstura_zdrowia= "Mikstura Zdrowia"
 print("--------------------")
