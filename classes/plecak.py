@@ -1,7 +1,7 @@
 class Plecak:
     def __init__(self, space=20):
         self.space = space
-        items = []
+        self.items = []
 
     def weightcheck(self):
         suma = 0 
