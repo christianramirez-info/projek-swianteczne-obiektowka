@@ -1,3 +1,4 @@
+#Potem trzeba zmienić str w potion na repr, i dodać do self do items w plecak
 import time
 import random
 from postac import Postac
